@@ -10,7 +10,7 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/jglover/ipc9988-ha-hass/issues",
   "requirements": [
-    "ipc9988==1.0.0"
+    "ipc9988==1.1.0"
   ],
   "version": "1.0.0"
 }
