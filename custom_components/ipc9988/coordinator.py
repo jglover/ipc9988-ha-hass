@@ -33,7 +33,8 @@ class Ipc9988Coordinator(DataUpdateCoordinator):
     async def _async_update_data(self) -> dict:
         try:
             return await self.hass.async_add_executor_job(self.camera.status)
-        except Ipc9988Error as err:
+        except (Ipc9988Error, OSError) as err:
+            _LOGGER.debug("ipc9988: poll of %s failed: %s", self.camera.host, err)
             raise UpdateFailed(str(err)) from err
 
     async def async_set_light(self, on: bool, brightness: Optional[int] = None) -> None:

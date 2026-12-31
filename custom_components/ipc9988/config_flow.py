@@ -1,6 +1,7 @@
 """Config flow for ipc9988: one entry per camera."""
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
@@ -10,6 +11,8 @@ from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_USERNA
 from ipc9988 import Camera, Ipc9988Error
 
 from .const import DEFAULT_PASSWORD, DEFAULT_USERNAME, DOMAIN
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class Ipc9988ConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -27,9 +30,11 @@ class Ipc9988ConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.hass.async_add_executor_job(
                     Camera(host, user_input[CONF_USERNAME], user_input[CONF_PASSWORD]).status
                 )
-            except Ipc9988Error:
+            except (Ipc9988Error, OSError) as err:
+                _LOGGER.warning("ipc9988: cannot reach camera %s: %s", host, err)
                 errors["base"] = "cannot_connect"
             except Exception:  # noqa: BLE001
+                _LOGGER.exception("ipc9988: unexpected error adding camera %s", host)
                 errors["base"] = "unknown"
             else:
                 return self.async_create_entry(
