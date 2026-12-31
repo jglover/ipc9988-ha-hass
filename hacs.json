@@ -1,0 +1,5 @@
+{
+  "name": "Local control for Swann/RaySharp NVR cameras with light and siren support",
+  "homeassistant": "2024.1.0",
+  "render_readme": true
+}

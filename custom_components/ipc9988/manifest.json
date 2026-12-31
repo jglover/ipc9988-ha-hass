@@ -1,0 +1,16 @@
+{
+  "domain": "ipc9988",
+  "name": "Local control for Swann/RaySharp NVR cameras with light and siren support",
+  "version": "1.0.0",
+  "documentation": "https://github.com/jglover/ipc9988-ha-hass",
+  "issue_tracker": "https://github.com/jglover/ipc9988-ha-hass/issues",
+  "codeowners": [
+    "@jglover"
+  ],
+  "config_flow": true,
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [
+    "ipc9988 @ https://github.com/jglover/ipc9988/archive/refs/heads/main.tar.gz"
+  ]
+}
